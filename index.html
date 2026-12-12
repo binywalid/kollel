@@ -20,10 +20,12 @@ h1{font-size:30px;line-height:1.15;margin:6px 0 4px;font-weight:800}
 .new{display:inline-block;background:var(--or);color:#2a2f4e;font-weight:800;border-radius:99px;padding:3px 16px;font-size:16px}
 .time{color:var(--or);font-weight:700;font-size:19px;margin:6px 0 2px}
 .place{opacity:.85;font-size:16px;margin:0 0 22px}
-.step{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:16px;padding:16px 18px;font:800 20px Heebo,Arial,sans-serif;text-decoration:none;cursor:pointer;margin:0 0 12px;text-align:right}
+.step{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:16px;padding:16px 18px;font:800 19px Heebo,Arial,sans-serif;text-decoration:none;cursor:pointer;margin:0 0 12px;text-align:right}
 .step b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px}
 .save{background:var(--or);color:#2a2f4e}.save b{background:#2a2f4e;color:var(--or)}
-.msg{background:#3b4166;color:#fff;opacity:.85}.msg b{background:#fff;color:#3b4166}
+.msg{background:#3b4166;color:#fff;opacity:.6}.msg i{font-style:normal;font-size:15px;margin-inline-start:auto}
+.note.warn{color:var(--or);font-weight:700}
+.shake{animation:shake .45s}@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}.msg b{background:#fff;color:#3b4166}
 .msg.on{background:var(--wa);color:#08361b;opacity:1;animation:pulse 1.2s ease-in-out infinite}.msg.on b{background:#08361b;color:#fff}
 @keyframes pulse{50%{transform:scale(1.03)}}
 .note{font-size:15px;opacity:.85;margin:4px 0 18px}
@@ -42,7 +44,7 @@ h1{font-size:30px;line-height:1.15;margin:6px 0 4px;font-weight:800}
 
   <a class="step save" id="save" href="kollel.vcf"><b>1</b>שמרו את איש הקשר שלנו</a>
   <p class="note" id="note">כדי לראות את כל העדכונים והתכנים של הכולל</p>
-  <a class="step msg" id="msg" href="https://wa.me/972523386368?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%A9%D7%9C%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%97%D7%93%D7%95%D7%95%D7%AA%20%D7%94%D7%B3%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%95%D7%9C%D7%9C%20%D7%95%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%20%D7%93%D7%A3%20%D7%94%D7%99%D7%95%D7%9E%D7%99"><b>2</b>שלחו לנו הודעה בוואטסאפ</a>
+  <a class="step msg" id="msg" href="https://wa.me/972523386368?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%A9%D7%9C%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%97%D7%93%D7%95%D7%95%D7%AA%20%D7%94%D7%B3%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%95%D7%9C%D7%9C%20%D7%95%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%20%D7%93%D7%A3%20%D7%94%D7%99%D7%95%D7%9E%D7%99"><b>2</b>שלחו לנו הודעה בוואטסאפ<i>🔒</i></a>
 
   <p class="phone">ר׳ בנימין ווליס · <a href="tel:+972523386368">052-338-6368</a></p>
 </main>
@@ -50,10 +52,22 @@ h1{font-size:30px;line-height:1.15;margin:6px 0 4px;font-weight:800}
 {
   const save=document.getElementById('save'), msg=document.getElementById('msg'), note=document.getElementById('note');
   let saved=false, left=false;
-  save.addEventListener('click',()=>{
+  try{ saved=localStorage.getItem('kollelSaved')==='1'; }catch(e){}
+  const unlock=()=>{
     saved=true;
-    msg.classList.add('on');
+    try{ localStorage.setItem('kollelSaved','1'); }catch(e){}
+    msg.classList.add('on'); msg.classList.remove('locked');
+    msg.querySelector('i').textContent='';
     note.textContent='אחרי השמירה – לחצו על הכפתור הירוק לשליחת הודעה';
+  };
+  if(saved) unlock();
+  save.addEventListener('click',unlock);
+  msg.addEventListener('click',e=>{
+    if(saved) return;
+    e.preventDefault();
+    note.textContent='☝️ קודם שמרו את איש הקשר – ואז אפשר לשלוח הודעה';
+    note.classList.remove('warn'); void note.offsetWidth; note.classList.add('warn');
+    save.classList.remove('shake'); void save.offsetWidth; save.classList.add('shake');
   });
   // Android: the contact app opens outside the browser; when the visitor comes back, continue to WhatsApp
   document.addEventListener('visibilitychange',()=>{
