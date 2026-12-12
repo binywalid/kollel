@@ -52,6 +52,15 @@ h1{font-size:30px;line-height:1.15;margin:6px 0 4px;font-weight:800}
 {
   const save=document.getElementById('save'), msg=document.getElementById('msg'), note=document.getElementById('note');
   let saved=false, left=false;
+  // Android: open the phone's own "new contact" screen, already filled in (one tap on Save).
+  // If the phone can't open it, Chrome falls back to the contact file.
+  if(/Android/i.test(navigator.userAgent)){
+    const enc=encodeURIComponent, vcf=new URL('kollel.vcf',location.href).href;
+    save.href='intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;'
+      +'S.name='+enc('כולל חדוות ה׳')+';S.phone='+enc('052-338-6368')+';'
+      +'S.company='+enc('כולל חדוות ה׳ - רמת בית שמש ד׳')+';'
+      +'S.browser_fallback_url='+enc(vcf)+';end';
+  }
   const unlock=()=>{
     saved=true;
     msg.classList.add('on'); msg.classList.remove('locked');
