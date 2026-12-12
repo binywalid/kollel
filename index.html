@@ -4,83 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>כולל חדוות ה׳ – הצטרפות</title>
-<meta name="description" content="כולל לעובדים ברמת בית שמש ד׳. חדש: שיעור דף היומי 9:30–10:00. שמרו את איש הקשר ושלחו הודעה להצטרפות.">
 <meta property="og:title" content="כולל חדוות ה׳ – חדש: שיעור דף היומי">
 <meta property="og:description" content="כל יום 9:30–10:00, ואחריו כולל עד 12:00 | רמת בית שמש ד׳">
 <meta property="og:image" content="logo-wide.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#2c3150;--ink:#fff;--or:#f5a54a;--wa:#25d366}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 Heebo,Arial,sans-serif;display:flex;justify-content:center}
-main{width:100%;max-width:460px;padding:18px 20px 32px;text-align:center}
-.logo{width:100%;max-width:340px;display:block;margin:0 auto}
-h1{font-size:30px;line-height:1.15;margin:6px 0 4px;font-weight:800}
-.new{display:inline-block;background:var(--or);color:#2a2f4e;font-weight:800;border-radius:99px;padding:3px 16px;font-size:16px}
-.time{color:var(--or);font-weight:700;font-size:19px;margin:6px 0 2px}
-.place{opacity:.85;font-size:16px;margin:0 0 22px}
-.step{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:16px;padding:16px 18px;font:800 19px Heebo,Arial,sans-serif;text-decoration:none;cursor:pointer;margin:0 0 12px;text-align:right}
-.step b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px}
-.save{background:var(--or);color:#2a2f4e}.save b{background:#2a2f4e;color:var(--or)}
-.msg{background:#3b4166;color:#fff;opacity:.6}.msg i{font-style:normal;font-size:15px;margin-inline-start:auto}
-.note.warn{color:var(--or);font-weight:700}
-.shake{animation:shake .45s}@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}.msg b{background:#fff;color:#3b4166}
-.msg.on{background:var(--wa);color:#08361b;opacity:1;animation:pulse 1.2s ease-in-out infinite}.msg.on b{background:#08361b;color:#fff}
-@keyframes pulse{50%{transform:scale(1.03)}}
-.note{font-size:15px;opacity:.85;margin:4px 0 18px}
-.phone{font-size:15px;opacity:.75;margin-top:20px}
-.phone a{color:inherit}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
+<meta http-equiv="refresh" content="0;url=https://wa.me/972523386368?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%A9%D7%9C%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%97%D7%93%D7%95%D7%95%D7%AA%20%D7%94%D7%B3%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%95%D7%9C%D7%9C%20%D7%95%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%20%D7%93%D7%A3%20%D7%94%D7%99%D7%95%D7%9E%D7%99">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2c3150;color:#fff;font:18px/1.5 Arial,sans-serif;text-align:center}a{color:#25d366;font-weight:700}</style>
 </head>
-<body>
-<main>
-  <img class="logo" src="logo-wide.jpg" alt="כולל אברכים חדוות ה׳">
-  <span class="new">חדש בכולל!</span>
-  <h1>שיעור דף היומי</h1>
-  <p class="time">כל יום 9:30–10:00, ואחריו כולל עד 12:00</p>
-  <p class="place">רמת בית שמש ד׳ · כולל לעובדים</p>
-
-  <a class="step save" id="save" href="kollel.vcf"><b>1</b>שמרו את איש הקשר שלנו</a>
-  <p class="note" id="note">כדי לראות את כל העדכונים והתכנים של הכולל</p>
-  <a class="step msg" id="msg" href="https://wa.me/972523386368?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%A9%D7%9C%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%97%D7%93%D7%95%D7%95%D7%AA%20%D7%94%D7%B3%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%95%D7%9C%D7%9C%20%D7%95%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%20%D7%93%D7%A3%20%D7%94%D7%99%D7%95%D7%9E%D7%99"><b>2</b>שלחו לנו הודעה בוואטסאפ<i>🔒</i></a>
-
-  <p class="phone">ר׳ בנימין ווליס · <a href="tel:+972523386368">052-338-6368</a></p>
-</main>
-<script>
-{
-  const save=document.getElementById('save'), msg=document.getElementById('msg'), note=document.getElementById('note');
-  let saved=false, left=false;
-  // Android: open the phone's own "new contact" screen, already filled in (one tap on Save).
-  // If the phone can't open it, Chrome falls back to the contact file.
-  if(/Android/i.test(navigator.userAgent)){
-    const enc=encodeURIComponent, vcf=new URL('kollel.vcf',location.href).href;
-    save.href='intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;'
-      +'S.name='+enc('כולל חדוות ה׳')+';S.phone='+enc('052-338-6368')+';'
-      +'S.company='+enc('כולל חדוות ה׳ - רמת בית שמש ד׳')+';'
-      +'S.browser_fallback_url='+enc(vcf)+';end';
-  }
-  const unlock=()=>{
-    saved=true;
-    msg.classList.add('on'); msg.classList.remove('locked');
-    msg.querySelector('i').textContent='';
-    note.textContent='אחרי השמירה – לחצו על הכפתור הירוק לשליחת הודעה';
-  };
-  save.addEventListener('click',unlock);
-  msg.addEventListener('click',e=>{
-    if(saved) return;
-    e.preventDefault();
-    note.textContent='☝️ קודם שמרו את איש הקשר – ואז אפשר לשלוח הודעה';
-    note.classList.remove('warn'); void note.offsetWidth; note.classList.add('warn');
-    save.classList.remove('shake'); void save.offsetWidth; save.classList.add('shake');
-  });
-  // Android: the contact app opens outside the browser; when the visitor comes back, continue to WhatsApp
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){ if(saved) left=true; return; }
-    if(saved && left){ setTimeout(()=>{ location.href=msg.href; },400); }
-  });
-}
-</script>
+<body><p>מעבירים אתכם לוואטסאפ…<br><a href="https://wa.me/972523386368?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%A9%D7%9C%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%97%D7%93%D7%95%D7%95%D7%AA%20%D7%94%D7%B3%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%95%D7%9C%D7%9C%20%D7%95%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%20%D7%93%D7%A3%20%D7%94%D7%99%D7%95%D7%9E%D7%99">לחצו כאן אם זה לא קרה</a></p>
+<script>location.replace("https://wa.me/972523386368?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%A9%D7%9C%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%97%D7%93%D7%95%D7%95%D7%AA%20%D7%94%D7%B3%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%95%D7%9C%D7%9C%20%D7%95%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%20%D7%93%D7%A3%20%D7%94%D7%99%D7%95%D7%9E%D7%99");</script>
 </body>
 </html>
